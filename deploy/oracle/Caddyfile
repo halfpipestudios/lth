@@ -1,0 +1,9 @@
+{$SITE_DOMAIN} {
+	encode zstd gzip
+	reverse_proxy web:3000
+}
+
+{$PB_DOMAIN} {
+	encode zstd gzip
+	reverse_proxy pocketbase:8090
+}

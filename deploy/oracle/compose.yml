@@ -1,0 +1,50 @@
+name: lth
+
+services:
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      SITE_DOMAIN: ${SITE_DOMAIN:?Falta SITE_DOMAIN en .env}
+      PB_DOMAIN: ${PB_DOMAIN:?Falta PB_DOMAIN en .env}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    networks:
+      default:
+        # La web llega a PocketBase por su dominio público, pero sin salir de la máquina.
+        aliases:
+          - ${PB_DOMAIN}
+    depends_on:
+      - web
+      - pocketbase
+
+  web:
+    build: ../..
+    restart: unless-stopped
+    environment:
+      POCKETBASE_URL: https://${PB_DOMAIN}/
+    depends_on:
+      pocketbase:
+        condition: service_healthy
+
+  pocketbase:
+    build:
+      context: .
+      dockerfile: pocketbase.Dockerfile
+    restart: unless-stopped
+    volumes:
+      - ./data/pb_data:/pb/pb_data
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8090/api/health"]
+      interval: 10s
+      timeout: 3s
+      retries: 6
+
+volumes:
+  caddy_data:
+  caddy_config:
