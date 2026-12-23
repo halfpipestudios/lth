@@ -40,3 +40,7 @@ Run pocketbase
 ```bash
 ./pocketbase/pocketbase
 ```
+
+## Deploy
+
+Servidor gratis en Oracle Cloud: ver [deploy/oracle/README.md](deploy/oracle/README.md).
