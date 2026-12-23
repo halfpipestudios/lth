@@ -2,3 +2,8 @@
 .git/
 node_modules/
 pocketbase/
+pb_data/
+deploy/
+.env
+.output/
+.nuxt/

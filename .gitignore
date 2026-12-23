@@ -27,3 +27,6 @@ logs
 # Custom ignores
 pocketbase/pb_data/
 pocketbase/pb_migrations/
+
+# Servidor (deploy/oracle)
+deploy/oracle/data/
